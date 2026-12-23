@@ -1,0 +1,73 @@
+name: 버그 / 오류 (Bug)
+description: 기능이 안 되거나, 값이 틀리거나, 화면이 멈출 때
+title: "[버그] "
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **공개 저장소입니다.** 회사 실제 자재 코드·도면·MB 파일·SAP 코드는 올리지 마세요. 가능하면 앱의 예제(Start here › Open the example)로 다시 해 보고, 그 단계를 적어 주세요.
+        This repository is public: do not attach company data. If you can, reproduce it with the example project.
+  - type: dropdown
+    id: screen
+    attributes:
+      label: 어느 화면인가요? (Screen)
+      multiple: true
+      options:
+        - PFD (공정 맵 · UO 도면 · 기호)
+        - Operations (장비 태그 · Step · Action)
+        - Mass Balance (GridCraft · PCS_LINK · Apply)
+        - BOM (Semi-finished · SAP BOM 포함)
+        - Materials (레시피 · Backup · 구매)
+        - PowerPoint / Excel 내보내기
+        - PC 버전 zip · start-windows.cmd
+        - 사이트 · Guide · Start here
+        - 기타 / 모름
+    validations:
+      required: true
+  - type: dropdown
+    id: linkage
+    attributes:
+      label: Stream ID · UO 코드 · MatCode · 단위 · 장비 태그 값이 틀리거나 사라졌나요? (Linkage)
+      description: 화면 사이에 연결된 값(PFD ↔ MB ↔ BOM)이 맞지 않으면 '예'를 골라 주세요.
+      options:
+        - 모름 (Not sure)
+        - 예 (Yes)
+        - 아니오 (No)
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 무엇을 했나요? (Steps)
+      description: 누른 순서대로 적어 주세요.
+      placeholder: |
+        1. BOM 탭을 연다
+        2. ...
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: 어떻게 됐고, 어떻게 되어야 하나요? (What happened / expected)
+      description: 화면 캡처나 오류 메시지가 있으면 붙여 주세요(회사 정보는 가려 주세요).
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: 버전 (Version)
+      description: Guide 패널 맨 아래에 있습니다. 예) N5.8
+      placeholder: N5.8
+  - type: dropdown
+    id: where
+    attributes:
+      label: 어디서 실행했나요? (Where)
+      options:
+        - 사이트 (github.io)
+        - PC 버전 (zip · localhost)
+  - type: input
+    id: browser
+    attributes:
+      label: 브라우저 (Browser)
+      placeholder: Chrome / Edge, 화면 배율 100% 등

@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: 사이트 열기 (Open the app)
+    url: https://sisboombah0111.github.io/pcs-platform/
+    about: 설치 없이 Chrome · Edge에서 바로 씁니다. 화면마다 도움말은 오른쪽 위 Guide에 있습니다.
+  - name: PC 버전 내려받기 (PC version zip)
+    url: https://github.com/Sisboombah0111/pcs-platform/releases/latest
+    about: 사이트가 열리지 않는 PC(사내망 등)용입니다. 푼 뒤 pcs-app › start-windows.cmd.

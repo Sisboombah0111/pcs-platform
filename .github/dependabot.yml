@@ -1,0 +1,15 @@
+# Keeps the GitHub Actions used by the workflows up to date: at most one grouped pull request a month.
+# CI (pages.yml) tests every pull request; nothing changes until the pull request is merged.
+# npm packages are pinned on purpose (Excalidraw, ExcelJS, PptxGenJS … are checked with the linkage snapshot),
+# so they are not updated here.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      actions:
+        patterns: ["*"]
+    commit-message:
+      prefix: "CI"
