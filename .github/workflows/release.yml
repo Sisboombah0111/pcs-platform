@@ -19,7 +19,7 @@ jobs:
   release:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
       - name: Is this version released yet?
         id: v
         env:
@@ -33,7 +33,7 @@ jobs:
           else
             echo "new=true" >> "$GITHUB_OUTPUT"; echo "v$ver is new: building the PC zip."
           fi
-      - uses: actions/setup-node@v6
+      - uses: actions/setup-node@v7
         if: steps.v.outputs.new == 'true'
         with:
           node-version: 22
